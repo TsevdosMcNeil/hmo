@@ -1,0 +1,104 @@
+# hmo
+# /etc/nginx/sites-available/hmo.conf
+#
+# Template: new-wp-sage.sh replaces these placeholders for each project:
+#   hmo    project slug (folder on the server: /srv/docker/hmo)
+#   staging.hmo-architects.com     staging domain (STAGING_DOMAIN, e.g. beta.<project>.tm-studio.co.uk)
+#   8469   port the WordPress container listens on (127.0.0.1)
+#   8569   port the phpMyAdmin container listens on (127.0.0.1)
+#   hmo-architects.com  production (live) domain (CADDY_PRODUCTION_DOMAIN), for the optional media offload
+#
+# test configuration via `sudo nginx -t`
+# load changes via `sudo systemctl reload nginx`
+
+server {
+  # No `listen 80` here: port 80 is the redirect block managed by Certbot. 
+  # Cerbot will add them when enabled.
+  # With both blocks listening on 80 for the same name, Nginx ignores the second one, and
+  # the site (and its password) would be served over plain HTTP.
+  server_name staging.hmo-architects.com;
+  client_max_body_size 256m;
+
+  ## Add auth basic
+  ## sudo mkdir -p /etc/nginx/htpasswd
+  ## sudo htpasswd -c /etc/nginx/htpasswd/hmo <user>
+  ## sudo chown root:www-data /etc/nginx/htpasswd/hmo
+  ## sudo chmod 640 /etc/nginx/htpasswd/hmo
+  #auth_basic "Restricted";
+  #auth_basic_user_file /etc/nginx/htpasswd/hmo;
+
+  # Block the WordPress logs folder (debug.log / error.log live in the web root,
+  # mapped from ./logs). 404 instead of 403 so it doesn't reveal that it exists.
+  location ^~ /logs/ {
+    return 404;
+  }
+
+  # Block hidden files and folders in the web root (.git, .env, .htaccess…),
+  # except .well-known (Let's Encrypt and other standard checks).
+  location ~ /\.(?!well-known/) {
+    return 404;
+  }
+
+  # ── Media offload (optional): serve local uploads if present, else pull from live ──
+  # Uncomment both blocks. The live (production) domain is already filled in by the script.
+  # Verify the path on the server:  realpath ./wordpress/wp-content/uploads
+  # Plain prefix (not ^~) on purpose, so the hidden-files rule above still applies.
+  #
+  # location /wp-content/uploads/ {
+  #   root /srv/docker/hmo/wordpress;
+  #   try_files $uri @live_uploads;
+  # }
+  #
+  # # The live host is resolved at request time (resolver + variable), not when Nginx
+  # # starts. With a literal hostname in proxy_pass, a DNS failure for the live site
+  # # stops Nginx from starting or reloading, which takes down every site on the server.
+  # location @live_uploads {
+  #   resolver 1.1.1.1 8.8.8.8 valid=300s ipv6=off;
+  #   resolver_timeout 5s;
+  #
+  #   set $live_host hmo-architects.com;
+  #
+  #   proxy_pass https://$live_host;   # use http:// if the live site doesn't serve media over HTTPS
+  #   proxy_ssl_server_name on;        # send SNI (most HTTPS hosts and CDNs need it)
+  #   proxy_set_header Host $live_host;
+  #
+  #   proxy_connect_timeout 5s;
+  #   proxy_read_timeout 15s;
+  #   proxy_send_timeout 15s;
+  # }
+
+  location / {
+    proxy_pass http://127.0.0.1:8469;
+    proxy_set_header Host              $host;
+    proxy_set_header X-Real-IP         $remote_addr;
+    proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 300;
+    proxy_send_timeout 300;
+  }
+
+  # redirect /pma -> /pma/ (prevents missing assets)
+  location = /pma {
+    return 301 /pma/;
+  }
+
+  # phpMyAdmin under a subpath
+  location ^~ /pma/ {
+    # (optional but recommended) Basic auth
+    auth_basic "Restricted";
+    auth_basic_user_file /srv/docker/hmo/.htpasswd-pma;
+
+    # Strip /pma prefix when proxying
+    proxy_pass http://127.0.0.1:8569/;
+    proxy_http_version 1.1;
+
+    proxy_set_header Host              $host;
+    proxy_set_header X-Real-IP         $remote_addr;
+    proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Port  443;
+
+    proxy_read_timeout 300;
+    proxy_send_timeout 300;
+  }
+}
