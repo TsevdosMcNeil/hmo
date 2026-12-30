@@ -1,0 +1,8 @@
+#simpleCollapse {
+  .collapse-group {
+    transition: max-height 0.3s ease-in-out;
+  }
+  .collapse-group.closed {
+    max-height: 0;
+  }
+}

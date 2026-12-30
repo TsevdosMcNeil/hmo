@@ -1,0 +1,107 @@
+
+section.wfea.eaw-block {
+  @apply h-full;
+  width: 100%;
+  @media (min-width: theme("screens.lg")) {
+    max-width: calc(100% - 100px);
+  }
+  @media (min-width: theme("screens.xl")) {
+    max-width: calc(100% - 200px);
+  }
+  .eaw-ulx {
+    @apply h-full;
+    .eaw-li__wrap {
+      @apply h-full;
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      &:not(:first-child) {
+        display: none
+      }
+      .eaw-li__flex {
+        @apply h-full;
+        .eaw-content-wrap {
+          @apply h-full;
+          @apply flex;
+          @apply flex-col;
+        }
+      }
+
+    }
+  }
+  h2.eaw-title,
+  h3.eaw-title,
+  .eaw-time {
+    @extend h2;
+    @apply font-normal;
+    @apply mb-3;
+    color: inherit;
+  }
+  .eaw-summary {
+    font-size: inherit;
+    margin-top: 30px !important;
+    margin-bottom: 30px;
+    @media (min-width: theme("screens.lg")) {
+      margin-bottom: auto;
+    }
+  }
+  a.wfea-button,
+  .booknow a.button,
+  .booknow button.disabled {
+    @extend .btn-primary;
+    @apply bg-pink;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    width: 145px !important;
+    //min-height: 30px;
+  }
+  a.wfea-button {
+    display: block;
+    @apply bg-white;
+    @apply hover:bg-pink;
+
+  }
+}
+
+section.wfea-cal {
+  .fc button {
+    padding: 0 5px;
+  }
+}
+
+section.wfea.wfea-short-date {
+  article.wfea-short-date_event {
+    margin-bottom: 0;
+    .wfea-short-date-item-date {
+      display: none;
+    }
+    .wfea-short-date-item-content {
+      h2.eaw-title,
+      h3.eaw-title,
+      .eaw-time {
+        @extend h3;
+        @apply font-normal;
+        @apply mb-3;
+        color: theme("colors.black");
+        cursor: default;
+        a, a:hover {
+          color: theme("colors.black");
+        }
+
+      }
+      .wfea-short-date-item-meta {
+        margin-top:30px;
+        .wfea-short-date-item-buttons {
+          .wfea-button {
+            @extend .btn-primary;
+            @apply bg-pink;
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+            width: 145px !important;
+            box-shadow: none !important;
+          }
+        }
+      }
+    }
+  }
+}

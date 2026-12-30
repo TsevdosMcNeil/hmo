@@ -1,0 +1,66 @@
+#members {
+  .member-card {
+    &:hover {
+      img {
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  .member-1 { grid-column: 1; grid-row: 1; }
+  .member-2 { grid-column: 2; grid-row: 1; }
+  .member-3 { grid-column: 3; grid-row: 2; }
+  .member-4 { grid-column: 4; grid-row: 2; }
+  .member-5 { grid-column: 1; grid-row: 3; }
+  .member-6 { grid-column: 2; grid-row: 3; }
+  .member-7 { grid-column: 1; grid-row: 4; }
+  .member-8 { grid-column: 3; grid-row: 4; }
+  .member-9 { grid-column: 4; grid-row: 4; }
+  .member-10 { grid-column: 1; grid-row: 5; }
+  .member-11 { grid-column: 2; grid-row: 5; }
+  .member-12 { grid-column: 4; grid-row: 5; }
+
+  @media screen and (max-width: calc(theme('screens.lg') - 1px)) {
+    .member-3 { grid-column: 2; grid-row: 2; }
+    .member-4 { grid-column: 3; grid-row: 2; }
+    .member-8 { grid-column: 2; grid-row: 4; }
+    .member-9 { grid-column: 3; grid-row: 4; }
+    .member-12 { grid-column: 3; grid-row: 5; }
+  }
+
+  @media screen and (max-width: calc(theme('screens.md') - 1px)) {
+    .member-1 { grid-column: 1; grid-row: 1; }
+    .member-2 { grid-column: 2; grid-row: 2; }
+    .member-3 { grid-column: 1; grid-row: 3; }
+    .member-4 { grid-column: 2; grid-row: 3; }
+    .member-5 { grid-column: 1; grid-row: 4; }
+    .member-6 { grid-column: 2; grid-row: 4; }
+    .member-7 { grid-column: 1; grid-row: 5; }
+    .member-8 { grid-column: 2; grid-row: 5; }
+    .member-9 { grid-column: 2; grid-row: 6; }
+    .member-10 { grid-column: 1; grid-row: 7; }
+    .member-11 { grid-column: 1; grid-row: 8; }
+    .member-12 { grid-column: 2; grid-row: 8; }
+  }
+
+  @media screen and (max-width: calc(theme('screens.sm') - 1px)) {
+    .member-1 { grid-column: 1; grid-row: 1; }
+    .member-2 { grid-column: 1; grid-row: 2; }
+    .member-3 { grid-column: 1; grid-row: 3; }
+    .member-4 { grid-column: 1; grid-row: 4; }
+    .member-5 { grid-column: 1; grid-row: 5; }
+    .member-6 { grid-column: 1; grid-row: 6; }
+    .member-7 { grid-column: 1; grid-row: 7; }
+    .member-8 { grid-column: 1; grid-row: 8; }
+    .member-9 { grid-column: 1; grid-row: 9; }
+    .member-10 { grid-column: 1; grid-row: 10; }
+    .member-11 { grid-column: 1; grid-row: 11; }
+    .member-12 { grid-column: 1; grid-row: 12; }
+  }
+}
+
+body.single-member {
+  a.close-modal {
+    display: none;
+  }
+}

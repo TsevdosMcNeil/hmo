@@ -1,0 +1,54 @@
+/* SCSS for block patterns TITLES defined in the CMS  */
+
+.title {
+  &-arrow {
+    position: relative;
+    .wp-block-heading,
+    .wp-block-buttons {
+      display: inline !important;
+    }
+    .wp-block-heading {
+      margin-right: 1rem !important;
+    }
+    .wp-block-buttons {
+      position: absolute;
+      bottom: 0;
+      @media (min-width: theme("screens.md")) {
+        top: 50%;
+        bottom: unset;
+        transform: translateY(-40%);
+      }
+    }
+  }
+  &-arrow-bordered {
+    position: relative;
+    border: 1px solid black;
+    display: flex;
+
+    .wp-block-heading,
+    p {
+      margin-left: 0 !important;
+      margin-right: auto !important;
+    }
+    .wp-block-buttons {
+      margin-left: auto !important;
+      margin-right: 0 !important;
+      background-color: transparent;
+      color: inherit;
+      a, span {
+        background-color: transparent;
+      }
+    }
+    @each $colorname, $colorvalue in $colors{
+      &.has-#{$colorname}-color {
+        border-color: $colorvalue;
+        .wp-block-buttons {
+          a, span {
+            @include bg-arrow(str-replace("#{$colorname}", '#', '%23'));
+          }
+        }
+      }
+    }
+  }
+
+}

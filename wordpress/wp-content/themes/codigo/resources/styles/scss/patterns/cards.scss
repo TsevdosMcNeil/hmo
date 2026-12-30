@@ -1,0 +1,469 @@
+/* SCSS for block patterns CARDS defined in thr CMS  */
+
+.card {
+  &-text,
+  &-image,
+  &-simple-arrow,
+  &-image-arrow,
+  &-simple-image,
+  &-title-image,
+  &-review,
+  &-form,
+  &-illustration,
+  &-large-illustration {
+    padding: theme("padding.4"); // 20px;
+    .wp-block-column {
+      padding: 0 !important;
+    }
+  }
+
+  &-text {
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 352px;
+    position: relative;
+  }
+
+  &-review {
+    padding: 25px 30px 25px 35px;
+    border-radius: 10px;
+    position: relative;
+    gap: 0;
+    font-size: theme("fontSize.sm");
+    @media (min-width: theme("screens.md")) {
+      min-width: 383px;
+    }
+    &-columns {
+      gap: 0;
+    }
+    &--title {
+      margin-top: 0.25rem !important;
+      margin-bottom: 1rem !important;
+    }
+    .wp-block-column.image-column {
+      figure {
+        @media (max-width: calc(theme("screens.lg") - 1px)) {
+          margin-left: auto !important;
+          margin-right: auto !important;
+          display: table;
+        }
+        @media (min-width: theme("screens.lg")) {
+          float: right;
+          margin-inline-start: 2em;
+          margin-inline-end: 0;
+        }
+      }
+    }
+
+  }
+
+  &-image,
+  &-image-arrow {
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 352px;
+    position: relative;
+    a {
+      text-decoration: none;
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      &::after {
+        content: " →";
+      }
+    }
+    figure {
+      margin-bottom: 30px;
+      padding: 20px;
+      img {
+        transition: all 0.3s ease-in-out;
+        transform-origin: bottom;
+      }
+    }
+    &:hover {
+      figure img {
+        transform: scale(1.2);
+      }
+    }
+    &.no-scale {
+      &:hover {
+        figure img {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+  &-image {
+    & > .wp-block-column {
+      display: flex;
+      flex-direction: column;
+      & > figure {
+        margin-bottom: auto;
+      }
+    }
+  }
+  &-simple-arrow {
+    padding: 15px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    .wp-block-heading {
+      @apply lg:text-2xl 2xl:text-3xl;
+      height: 0;
+      @media (max-width: calc(theme("screens.lg") - 1px)) {
+        br {
+          display: none;
+        }
+      }
+      &::after {
+        @apply transition duration-300 ease-in-out;
+        content: "";
+        position: absolute;
+        top:0;
+        left:0;
+        background-color: inherit;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        z-index: 0;
+        opacity: 0;
+      }
+
+      a {
+        position: absolute;
+        z-index: 1;
+        padding: 15px 20px;
+        display: block;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+    }
+    &:hover {
+      .wp-block-heading::after {
+        opacity: 1;
+      }
+    }
+    .wp-block-buttons {
+      margin-top: 50px;
+      @media (min-width: theme("screens.md")) {
+        margin-top: 60px;
+      }
+      @media (min-width: theme("screens.lg")) {
+        margin-top: 90px;
+      }
+      @media (min-width: theme("screens.2xl")) {
+        margin-top: 110px;
+      }
+      .wp-block-button {
+        position: relative;
+        z-index: 1;
+        a.has-white-background-color:hover {
+          background-color: theme("colors.white") !important;
+        }
+      }
+
+    }
+  }
+  &-image-arrow {
+    @apply p-4;
+    @apply text-sm;
+    & > .wp-block-column {
+      @apply flex flex-col;
+    }
+    h2 {
+      margin-top: auto;;
+      margin-bottom: 1rem;
+      @media (min-width: theme("screens.3xl")) {
+        font-size: 50px;
+      }
+    }
+    figure {
+      padding: 0;
+      @media (min-width: theme("screens.lg")) {
+        margin-top: -70px;
+      }
+      img {
+        max-height: 250px;
+        width: auto;
+      }
+    }
+    .description {
+      width: 100%;
+      @media (min-width: theme("screens.lg")) {
+        max-width: 285px;
+      }
+    }
+  }
+  &-simple-image {
+    padding: 0;
+    border-radius: 10px;
+    position: relative;
+    .group-content {
+      padding: 15px 15px 50px 15px;
+    }
+    a {
+      text-decoration: none;
+    }
+    figure {
+      img {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+      }
+    }
+  }
+  &-title-image {
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    & > .wp-block-column {
+      display: flex;
+      flex-direction: column;
+    }
+    .wp-block-heading {
+      margin-bottom: 0;
+    }
+    a {
+      text-decoration: none;
+    }
+    figure {
+      margin-top: auto;
+      margin-bottom: 0;
+      max-width: 80%;
+    }
+  }
+  &-illustration {
+    @media (min-width: theme("screens.md")) {
+      padding: theme("padding.6") theme("padding.7"); // 30px 35px
+    }
+    @media (min-width: theme("screens.sm")) and (max-width: calc(theme("screens.lg") - 1px)) {
+      margin-top: 20px !important;
+      margin-bottom: 20px !important;
+    }
+    @media (max-width: calc(theme("screens.sm") - 1px)) or ((min-width: theme("screens.lg")) and (max-width: calc(theme("screens.xl") - 1px))) {
+      &.wp-block-columns.is-not-stacked-on-mobile {
+        flex-wrap: wrap !important;
+        .wp-block-column {
+          flex-basis: 100% !important;
+          min-height: 125px;
+          &.image-column {
+            figure img {
+              top: auto;
+              bottom:10px;
+            }
+          }
+        }
+      }
+    }
+    @media (max-width: calc(theme("screens.sm") - 1px)) {
+      &.wp-block-columns.is-not-stacked-on-mobile {
+        .wp-block-column.image-column {
+          figure img {
+            max-height: 180px;
+          }
+        }
+      }
+    }
+
+    border-radius: 10px;
+    min-height: 200px;
+    position: relative;
+    @apply transition duration-300 ease-in-out;
+    &:hover {
+      background-color: transparent !important;
+    }
+    p {
+      margin: 0;
+    }
+    .content-column {
+      display: flex;
+      flex-direction: column;
+      a {
+        text-decoration: none;
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 2;
+        }
+        &::after {
+          content: " →";
+        }
+      }
+      .wp-block-heading {
+        margin-bottom: auto;
+        line-height: 1;
+        height: 0;
+        &::after {
+          @apply transition duration-300 ease-in-out;
+          content: "";
+          position: absolute;
+          top:0;
+          left:0;
+          background-color: inherit;
+          width: 100%;
+          height: 100%;
+          border-radius: 10px;
+          z-index: -1;
+          opacity: 0;
+        }
+        a {
+          //position: relative;
+          //z-index: 1;
+          &::after {
+            content: "";
+          }
+        }
+
+      }
+
+    }
+    &:hover {
+      .content-column .wp-block-heading::after {
+        opacity: 1;
+      }
+    }
+
+    .image-column {
+      figure img {
+        position: absolute;
+        height: 250px;
+        top: -25px;
+        right: 35px;
+        width: auto;
+        transition: all 0.3s ease-in-out;
+      }
+    }
+    &:hover {
+      .image-column {
+        figure img {
+          transform: scale(1.2);
+        }
+      }
+    }
+
+  }
+  &-large-illustration {
+    padding: 30px 35px;
+    border-radius: 10px;
+    position: relative;
+
+    p {
+      @apply text-base lg:text-2xl;
+      @apply leading-tight;
+    }
+
+    .wp-block-column.content-column {
+      @media (max-width: calc(theme("screens.lg") - 1px)) {
+        order: -9999;
+      }
+      .wp-block-heading {
+        @media (min-width: theme("screens.lg")) {
+          margin-bottom: 100px;
+        }
+        @media (min-width: theme("screens.2xl")) {
+          margin-bottom: 200px;
+        }
+      }
+      p {
+        margin: 0;
+      }
+    }
+    figure.card-large-illustration--image {
+      @media (min-width: theme("screens.lg")) {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        img {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          top: 20px;
+          transition: all 0.3s ease-in-out;
+        }
+      }
+    }
+    /* Hide for now
+        &:hover {
+            figure.card-large-illustration--image img {
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+        */
+  }
+  &-form {
+    .column-content {
+      @media (min-width: theme("screens.lg")) {
+        flex-basis: 50% !important;
+        flex-grow: 0 !important;
+      }
+      @media (min-width: theme("screens.2xl")) {
+        flex-basis: 60% !important;
+        flex-grow: 0 !important;
+      }
+    }
+  }
+  &-cta-block {
+    padding: 15px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    @apply transition duration-300 ease-in-out;
+    .wp-block-columns.tag {
+      position: absolute;
+      top:0;
+      left:0;
+      width: 100%;
+      transform: translatey(-100%);
+      .wp-block-column::after {
+        content: "";
+        position: absolute;
+        top: calc(100% - 10px);
+        left: 0;
+        width: 100%;
+        height: 20px;
+        background-color: inherit;
+        z-index: -1;
+      }
+    }
+    .wp-block-group {
+      gap: 0.5rem;
+    }
+    .wp-block-buttons {
+      margin-top: auto;
+      .wp-block-button {
+        a {
+          &::after {
+            content: "";
+            position: absolute;
+            top:0;
+            left:0;
+            width: 100%;
+            height: 100%;
+          }
+        }
+      }
+    }
+    &:hover {
+      background-color: theme("colors.blue") !important;
+      .wp-block-column {
+        background-color: theme("colors.lightsteelblue") !important;
+      }
+      .wp-block-button a {
+        background-color: theme("colors.white") !important;
+      }
+    }
+    .wp-block-button a:hover {
+      background-color: theme("colors.white") !important;
+    }
+  }
+}

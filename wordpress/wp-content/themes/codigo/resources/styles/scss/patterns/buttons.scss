@@ -1,0 +1,208 @@
+/* SCSS for block patterns CARDS defined in thr CMS  */
+
+.button {
+  &-arrow-right,
+  &-arrow-down,
+  &-arrow-left,
+  &-arrow-up {
+    a, span {
+      @apply transition;
+      text-indent: -9999px;
+      @include bg-arrow("%23000");
+      padding: 0;
+      height: 25px;
+      aspect-ratio: 1;
+      background-size: 20px auto;
+      @media (min-width: theme("screens.md")) {
+        height: 40px;
+        background-size: 25px auto;
+      }
+      &:hover {
+       background-color: pink !important;
+      }
+    }
+  }
+  &-arrow-down {
+    transform: rotate(90deg);
+  }
+  &-arrow-left {
+    transform: rotate(180deg);
+  }
+  &-arrow-up {
+    transform: rotate(270deg);
+  }
+  &-star {
+    gap: 0;
+
+    a {
+      text-indent: -9999px;
+      @include bg-star("%2300AF3F");
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      background-color: transparent !important;
+      @each $name, $code in $colors {
+        &.has-#{$name}-color {
+          @include bg-star(str-replace('#{$code}', '#', '%23'));
+        }
+      }
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+    .wp-block-button a:hover {
+      background-color: transparent !important;
+    }
+  }
+  &-row-arrow {
+    .wp-block-column {
+      padding:12px 10px;
+    }
+    h4.wp-block-heading {
+      height: 0;
+      font-size: 20px;
+      @media (min-width: theme("screens.md")) {
+        font-size: 30px;
+      }
+      &::after {
+        @apply transition duration-300 ease-in-out;
+        content: "";
+        position: absolute;
+        top:0;
+        left:0;
+        background-color: inherit;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        z-index: 0;
+        opacity: 0;
+      }
+
+      a {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 12px 10px;
+        @media (min-width: theme("screens.md")) {
+          padding-top: 16px;
+        }
+      }
+    }
+    &:hover {
+      .wp-block-heading::after {
+        opacity: 1;
+      }
+    }
+    .wp-block-buttons {
+      float: right;
+      z-index: 1;
+      position: relative;
+    }
+  }
+}
+
+.wp-block-button {
+  line-height: 1;
+  a {
+    @apply transition duration-300 ease-in-out;
+    &:hover {
+      background-color: theme("colors.pink") !important;
+    }
+  }
+
+  &.is-style-large {
+    .wp-block-button__link {
+      padding: 15px 20px !important;
+      @apply text-2xl;
+      @media (min-width: theme("screens.2xl")) {
+        padding: 20px !important;
+      }
+    }
+  }
+
+  &.is-style-medium {
+    .wp-block-button__link {
+      padding: 10px !important;
+      min-width: 180px;
+      @apply text-xs;
+    }
+  }
+
+  &.is-style-small {
+    .wp-block-button__link {
+      padding: 10px !important;
+      @apply text-sm;
+    }
+  }
+}
+
+.wp-block-buttons {
+  &.is-style-samesize-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    div, a {
+      width: 100%;
+    }
+  }
+  &.mobile-samesize-vertical {
+    @media (max-width: calc(theme("screens.md") - 1px)) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+
+      div, a {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.is-style-with-arrow {
+  position: relative;
+  a:before {
+    position: absolute;
+    top:0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  &:hover {
+    .button {
+      &-arrow-right,
+      &-arrow-down,
+      &-arrow-left,
+      &-arrow-up {
+        a, span {
+          background-color: theme("colors.pink") !important;
+        }
+      }
+    }
+  }
+}
+
+.is-style-wrapper {
+  .wp-block-group-title {
+    .is-style-with-arrow:not(.title-arrow) .button {
+      &-arrow-right,
+      &-arrow-down,
+      &-arrow-left,
+      &-arrow-up {
+        margin-top: .75rem;
+      }
+    }
+  }
+}
+
+:root :where(.wp-element-button, .wp-block-button__link),
+:root .wp-element-button, .wp-block-button__link {
+  background-color: inherit;
+}

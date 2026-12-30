@@ -137,7 +137,7 @@ services:
   # ---------------------------------------------------------------- dev
   node:
     profiles: ["dev"]
-    image: node:20-alpine
+    image: node:22-alpine
     container_name: ${PROJECT_NAME}_node
     working_dir: /workspace/wp-content/themes/${WORDPRESS_THEMENAME}
     volumes:

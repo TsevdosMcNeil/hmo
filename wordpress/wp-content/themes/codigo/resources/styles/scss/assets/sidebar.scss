@@ -1,0 +1,61 @@
+#sidebarFilters {
+  > .relative {
+    scrollbar-width: none;
+  }
+
+  .bottom-arrow {
+    position: absolute;
+    top: calc(100% - 40px);
+    left: 0;
+    width: 200px;
+    height: 30px;
+    z-index: 1;
+    cursor: pointer;
+
+    svg {
+      width: auto;
+      height: 20px;
+      margin: auto;
+      animation: up-and-down 1s infinite
+    }
+  }
+
+  @keyframes up-and-down {
+    0% {
+      transform: translateY(10px)
+    }
+
+    50% {
+      transform: translateY(-10px)
+    }
+
+    100% {
+      transform: translateY(10px)
+    }
+  }
+
+  @media (max-width: calc(theme("screens.3xl") - 1px)) {
+    display: none;
+  }
+}
+
+#blogPosts,
+#partners {
+  min-height: 410px;
+}
+
+
+.sidebar-menu,
+.p-sidebar {
+  .card-simple-arrow {
+    margin-bottom: .5rem;
+    padding: 18px 20px;
+    .wp-block-heading {
+      line-height: 0;
+      white-space: nowrap;
+      a {
+        padding: 18px 20px;
+      }
+    }
+  }
+}

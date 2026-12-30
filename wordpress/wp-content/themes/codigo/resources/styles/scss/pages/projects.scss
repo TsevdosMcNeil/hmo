@@ -1,0 +1,40 @@
+.archive,
+.blog,
+.projects {
+  .filters {
+    .project-categories {
+      a.button {
+        &.active {
+          @apply text-orange;
+        }
+      }
+    }
+
+    .project-tags {
+      a.button {
+        &.active {
+          @apply shadow-border;
+        }
+      }
+    }
+  }
+
+  .remove-filter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    right: 0.125rem;
+
+    svg {
+      cursor: pointer;
+    }
+  }
+}
+
+body[data-navigation="navigation-light"] {
+  .project-title {
+    @apply text-white;
+  }
+}

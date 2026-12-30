@@ -1,0 +1,13 @@
+/*
+* CSS for heading block styles defined in resources/scripts/styles/heading.5xl.style.js
+*/
+
+h1,h2,h3,h4,h5,h6 {
+  &.is-style-5xl {
+    @apply text-2xl md:text-4xl 2xl:text-5xl 3xl:text-5xl;
+    @apply leading-tight 2xl:leading-5xl;
+    @apply tracking-normal;
+    @apply mb-4 md:mb-4 2xl:mb-8 3xl:mb-10;
+
+  }
+}

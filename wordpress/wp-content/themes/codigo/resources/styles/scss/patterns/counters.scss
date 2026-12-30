@@ -1,0 +1,15 @@
+/* SCSS for block patterns NUMBER COUNTER defined in the CMS  */
+
+.wp-custom-block-number-counter {
+  padding: 0;
+  border-radius: 10px;
+  .wp-block-column {
+    padding: 10px 20px 20px !important;
+  }
+  .number-counter--number {
+    margin-bottom: 35px !important;
+  }
+  .number-counter--label {
+    font-size: theme("fontSize.sm");
+  }
+}

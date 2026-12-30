@@ -1,0 +1,36 @@
+/*
+* CSS for table block
+*/
+
+.table {
+  thead, tfoot {
+    background-color: theme("colors.beige");
+  }
+  thead {
+    border-bottom: 1px solid;
+  }
+  tfoot {
+    border-top: 1px solid;
+  }
+  tbody {
+    tr:nth-child(odd) {
+      background-color: theme("colors.lightgray");
+    }
+    tr:nth-child(even) {
+      background-color: theme("colors.beige");
+    }
+  }
+  td, th {
+    border: 1px solid;
+    border-left: none;
+    border-right: none;
+    vertical-align: top;
+    padding: .5em;
+  }
+}
+
+.wp-block-table {
+  @apply table;
+  @apply mb-3;
+}
+

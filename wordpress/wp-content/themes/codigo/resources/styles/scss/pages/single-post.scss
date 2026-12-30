@@ -1,0 +1,204 @@
+.single-post {
+
+  main#main {
+    &.dark-mode {
+      color: theme("colors.white");
+      background-color: theme("colors.shipgrey");
+      a {
+        color: theme("colors.orange");
+      }
+      #filterClasses,
+      .p-sidebar {
+        a {
+          color: theme("colors.black");
+        }
+      }
+
+      tbody {
+        tr:nth-child(odd) {
+          background-color: theme("colors.shipgrey");
+        }
+        tr:nth-child(even) {
+          background-color: theme("colors.shipgrey");
+        }
+      }
+      .p-sidebar__category a,
+      .p-sidebar__togglecolour,
+      .p-sidebar__author__title {
+        color: theme("colors.black");
+      }
+    }
+  }
+  .p-tags {
+    &__list {
+      a {
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+    }
+  }
+
+  .p-sidebar {
+    &__info,
+    &__author,
+    &__categories,
+    &__togglecolour {
+      font-size: 0.8rem;
+      line-height: 1rem;
+      letter-spacing: -0.03em;
+      text-align: left;
+      ul {
+        ul {
+          display: none;
+          margin-left:15px;
+          list-style: disc;
+        }
+      }
+
+      .text-bold {
+        font-weight: 700;
+      }
+    }
+    &__info li {
+      margin-bottom: 0.5rem;
+      a {
+        text-transform: lowercase;
+        display: block;
+        &::first-letter {
+          text-transform: uppercase;
+        }
+      }
+    }
+    .button-arrow-up {
+      overflow: hidden;
+      position: fixed;
+      bottom: 20px;
+
+    }
+  }
+
+  .p-article {
+
+    &__title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+
+    ul, ol {
+      padding-left: 35px;
+      list-style: disc;
+      @apply mb-2 md:mb-4;
+      li {
+        margin-bottom:0;
+      }
+    }
+    .jump_menu_content{
+      ul, ol {
+        padding-left: 0;
+        list-style: none;
+        @apply mb-0;
+         li {
+            margin-bottom: 0.5rem;
+            ul {
+              padding-left: 35px;
+              list-style: disc;
+            }
+        }
+      }
+      a {
+        text-decoration: none;
+        letter-spacing: 0.5px;
+
+        //text-transform: lowercase;
+        //&::first-letter {
+          //text-transform: uppercase;
+        //}
+      }
+    }
+    &__content {
+      font-size: 0.9rem; // 18px
+      line-height: 32px;
+      font-weight: 400;
+
+      letter-spacing: -0.03em;
+      text-align: left;
+
+      .has-xl-font-size {
+        line-height: 1.2;
+      }
+
+      .small-width,
+      .wp-block-table,
+      p, h2, h3, h4, h5,h6, ol, ul, table {
+        max-width: 980px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .wp-block-table {
+        margin-bottom: 0;
+      }
+
+      h2, .h2, h3, .h3, h4, .h4 {
+        // font-size: 32px;
+        @apply mt-6 mb-4;
+      }
+      table {
+        @apply table;
+        @apply mb-3;
+      }
+      a {
+        color: theme("colors.orange");
+        @apply underline;
+      }
+      figure.aligncenter {
+        text-align: center;
+        margin-right: auto;
+        margin-left: auto;
+      }
+    }
+  }
+
+  .prev-article,
+  .next-article {
+    font-size: 0.8rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: left;
+
+    .content {
+      height: 2.5rem;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+  }
+}
+
+.p-sidebar {
+  max-height: calc(100vh - 24px);
+  overflow-y: scroll;
+  overflow-x: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body.single-post.navigation-dark {
+  #mainMenu:not(.scroll-header) {
+    @apply bg-white;
+  }
+}
+body.single-post.navigation-light {
+  #mainMenu {
+    @apply bg-shipgrey;
+    &:hover {
+      @extend .mainMenuWhite;
+    }
+  }
+}

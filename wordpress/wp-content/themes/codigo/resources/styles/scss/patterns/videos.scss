@@ -1,0 +1,61 @@
+/* SCSS for embed video blocks defined in the CMS  */
+
+.vimeo-controls {
+  @media (max-width: calc(991px)) {
+    //bottom: 30px;
+    bottom: 100px;
+    //right: 20px;
+    right: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media screen and (min-width: 992px) {
+    left: 50px;
+    top: calc(100vh - 100px);
+  }
+  @media (min-width: theme("screens.xl")) {
+    left: 150px;
+  }
+
+}
+.vimeo-control {
+  @apply transition;
+  text-indent: -9999px;
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  margin-left: 10px;
+  background-size: 20px auto;
+  background-color: white;
+  border-radius: 50%;
+  @media (min-width: theme("screens.md")) {
+    width: 40px;
+    height: 40px;
+    background-size: 25px auto;
+  }
+  &:hover {
+    background-color: pink !important;
+  }
+  &.play {
+    @include bg-play('%23000');
+    background-size: 25px auto;
+    @media (min-width: theme("screens.md")) {
+      background-size: 30px auto;
+    }
+  }
+  &.pause {
+      @include bg-pause('%23000');
+      background-size: 25px auto;
+      @media (min-width: theme("screens.md")) {
+        background-size: 30px auto;
+      }
+  }
+  &.unmute {
+      @include bg-unmute('%23000');
+  }
+  &.mute {
+      @include bg-mute('%23000');
+  }
+}

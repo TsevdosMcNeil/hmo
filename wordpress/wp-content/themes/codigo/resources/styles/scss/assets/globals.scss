@@ -1,0 +1,48 @@
+.btn-primary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: theme("colors.black");
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+  background: theme("colors.lightgray");
+  cursor: pointer;
+  @apply transition duration-300 ease-in-out;
+
+  &:hover {
+    background: theme("colors.pink");
+    transition: 0.3s;
+    position: relative;
+  }
+}
+
+/*
+.single-project, .single-service {
+  font-size: 1.4rem; // 28px
+}
+  */
+
+
+$colors: (
+  "beige":          #F1EAE4,
+  "black":          #000,
+  "blue":           #56B7E6,
+  "gray":           #DCDCDC,
+  "green":          #00AF3F,
+  "honeydew":       #EBF7EC,
+  "lightgray":      #D9D3CD,
+  "lightpink":      #F5C2CB,
+  "lightsteelblue": #D1DFEA,
+  "mediumseagreen": #6FD6A7,
+  "moccasin":       #FEF5E8,
+  "orange":         #FF6B00,
+  "pastelblue":     #ABDBF3,
+  "pink":           #F97FB5,
+  "silver":         #A9A4A0,
+  "shipgrey":       #4A4A4A,
+  "smokegray":	    #808285,
+  "white":          #FFF,
+  "yellow":         #FFB71B,
+);

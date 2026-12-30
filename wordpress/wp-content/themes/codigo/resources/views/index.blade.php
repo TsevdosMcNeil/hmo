@@ -1,23 +1,41 @@
 @extends('layouts.app')
 
+<!-- /codigo/resources/views/index.blade.php -->
+@php($page_for_posts = get_option('page_for_posts'))
+
 @section('content')
-  @include('partials.page-header')
+    <div id="blogPostsWrapper"
+        class="@option('layout_container')
+        md:pt-[180px] md:pb-15
+        lg:pt-[200px] lg:pb-20
+        pt-[160px] pb-10">
+        @if (!have_posts())
+            <x-alert type="warning">
+                {!! __('Sorry, no results were found.', 'sage') !!}
+            </x-alert>
 
-  @if (! have_posts())
-    <x-alert type="warning">
-      {!! __('Sorry, no results were found.', 'sage') !!}
-    </x-alert>
+            {!! get_search_form(false) !!}
+        @else
+            <h1 class="pb-4">{{ single_post_title() }}</h1>
 
-    {!! get_search_form(false) !!}
-  @endif
+            {!! apply_filters(
+              'the_content',
+              get_post_field(
+                'post_content',
+                $page_for_posts
+              )
+            ) !!}
 
-  @while(have_posts()) @php(the_post())
-    @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
-  @endwhile
+            {{-- @include('partials.tags') --}}
+            @include('partials.classes')
+            @include('partials.categories')
+            @include('partials.sidebar-filters')
 
-  {!! get_the_posts_navigation() !!}
+            <!-- /codigo/resources/scripts/vuecomponents/BlogPosts.vue -->
+            <div id="blogPosts" class="md:mt-20 mt-10 md:mb-10 mb-5 blog-posts"></div>
+            <!-- End /codigo/resources/scripts/vuecomponents/BlogPosts.vue -->
+        @endif
+    </div>
 @endsection
 
-@section('sidebar')
-  @include('sections.sidebar')
-@endsection
+<!-- End /codigo/resources/views/index.blade.php -->

@@ -1,0 +1,10 @@
+#preloader {
+  z-index: 9999;
+  &.hidden {
+    display: none;
+    z-index: -9999;
+  }
+  & > .wp-block-cover {
+    border-radius: 0 !important;
+  }
+}

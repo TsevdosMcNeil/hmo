@@ -1,0 +1,10 @@
+.page-content {
+  & > *:first-child {
+    padding-top: 131px;
+
+    .is-style-full-video {
+      margin-top: -131px;
+    }
+  }
+}
+

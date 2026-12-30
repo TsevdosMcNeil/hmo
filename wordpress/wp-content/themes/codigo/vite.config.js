@@ -1,23 +1,12 @@
-// wordpress/wp-content/themes/<theme>/vite.config.js
+// Based on the Sage 11 config, adapted for codigo: Tailwind 3 (through PostCSS), Sass, Vue
+// and codigo's folder names. The `input` paths must match the entries in the old bud.config.js.
 import path from 'node:path';
 import { defineConfig } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue';
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
 
-/*
- * Environment variables, set by the `node` service in docker-compose.yml (from .env):
- *
- *   APP_URL    <- WORDPRESS_HOME       e.g. https://skelly-couch.localhost:8465
- *   APP_HOST   <- CADDY_HOSTNAME       e.g. skelly-couch.localhost
- *   APP_PORT   <- WORDPRESS_SSL_PORT   e.g. 8465  (port the browser uses, through Caddy)
- *   NODE_PORT  <- NODE_PORT            e.g. 5265  (Vite dev server inside the container)
- *   VITE_PATH  <- VITE_PATH            e.g. /wp-content/themes/codigo/public/build/
- *
- * The fallbacks are only used when Vite runs outside Docker.
- */
-const themeName = path.basename(process.cwd()); // npm scripts run from the theme folder
-
+const themeName = path.basename(process.cwd());
 const env = {
   appUrl:   process.env.APP_URL   || 'http://example.test',
   appHost:  process.env.APP_HOST  || 'example.test',
@@ -25,55 +14,40 @@ const env = {
   nodePort: Number(process.env.NODE_PORT || 5173),
   base:     process.env.VITE_PATH || `/wp-content/themes/${themeName}/public/build/`,
 };
-
-// laravel-vite-plugin reads APP_URL from the environment
 process.env.APP_URL = env.appUrl;
 
 export default defineConfig({
   base: env.base,
-
   server: {
-    host: '0.0.0.0',          // listen inside the container
-    port: env.nodePort,
-    strictPort: true,
-    origin: env.appUrl,       // asset URLs go through Caddy
-    hmr: {
-      protocol: 'wss',
-      host: env.appHost,
-      clientPort: env.appPort, // the browser connects to Caddy, not to Node directly
-    },
+    host: '0.0.0.0', port: env.nodePort, strictPort: true, origin: env.appUrl,
+    hmr: { protocol: 'wss', host: env.appHost, clientPort: env.appPort },
   },
-
   plugins: [
-    tailwindcss(),
     laravel({
       input: [
-        'resources/css/app.css',
-        'resources/js/app.js',
-        'resources/css/editor.css',
-        'resources/js/editor.js',
+        'resources/styles/app.scss',
+        'resources/scripts/app.js',
+        'resources/styles/editor.scss',
+        'resources/scripts/editor.js',
       ],
       refresh: true,
-      // Copy and version images and fonts so Blade can use Vite::asset()
       assets: ['resources/images/**', 'resources/fonts/**'],
     }),
-
-    wordpressPlugin(),
-
-    // Generate public/build/assets/theme.json from the Tailwind theme
-    // (the @theme variables in your CSS) and the theme's base theme.json
+    vue(),
+    // `import $ from 'jquery'` uses WordPress's jQuery. setup.php must enqueue 'jquery'.
+    wordpressPlugin({
+      externalMappings: { jquery: { global: ['jQuery'], handle: 'jquery' } },
+    }),
+    // Builds public/build/assets/theme.json from theme.json + tailwind.config.cjs
     wordpressThemeJson({
-      disableTailwindColors: false,
-      disableTailwindFonts: false,
-      disableTailwindFontSizes: false,
-      disableTailwindBorderRadius: false,
+      tailwindConfig: './tailwind.config.cjs',
+      disableTailwindBorderRadius: true,
     }),
   ],
-
   resolve: {
     alias: {
-      '@scripts': '/resources/js',
-      '@styles': '/resources/css',
+      '@scripts': '/resources/scripts',
+      '@styles': '/resources/styles',
       '@fonts': '/resources/fonts',
       '@images': '/resources/images',
     },

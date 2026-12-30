@@ -1,0 +1,90 @@
+/* SCSS for block patterns SECTIONS defined in the CMS  */
+
+.section-council-relationships {
+  .wp-block-columns {
+    margin: 0;
+  }
+  .council-relationships-column-content {
+    display: flex;
+    flex-direction: column;
+    .council-relationships-subtitle {
+      margin-bottom: 30px;
+      @media (min-width: theme("screens.2xl")) {
+        margin-bottom: 50px;
+      }
+    }
+    .card-review {
+      margin-top: 30px;
+      @media (min-width: theme("screens.2xl")) {
+        margin-top: 85px;
+      }
+    }
+  }
+  .council-relationships-title {
+    margin-bottom: 30px;
+    @media (min-width: theme("screens.2xl")) {
+      margin-bottom: 75px;
+    }
+  }
+
+  .wpgmza_map {
+    height: 600px !important;
+    border-radius: 10px;
+    @media (min-width: theme("screens.lg")) {
+      height: 100% !important;
+    }
+
+    &.hidden {
+      display: none !important;
+    }
+    &.lg\:block{
+      @media (min-width: theme("screens.lg")) {
+        display: block !important;
+      }
+    }
+    &.lg\:hidden {
+      @media (min-width: theme("screens.lg")) {
+        display: none !important;
+      }
+    }
+  }
+}
+
+
+.section-link-list {
+  .wp-block-column-image {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.section-calculator-module {
+  .wp-block-group-title {
+    @apply lg:text-2xl;
+  }
+  .wp-block-heading {
+    @apply text-2xl md:text-3xl lg:text-5xl;
+    @apply lg:leading-none;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .is-layout-flow > .alignright {
+    margin-inline-start: 0;
+  }
+  .wp-block-column-image {
+
+    @media (max-width: calc(theme("screens.2xl") - 1px)) {
+      order: 10;
+    }
+    @media (min-width: theme("screens.2xl")) {
+      height: 640px;
+    }
+    img {
+      @media (min-width: theme("screens.2xl")) {
+        position: absolute;
+      }
+      object-fit: contain !important;
+      object-position: center !important;
+    }
+  }
+}

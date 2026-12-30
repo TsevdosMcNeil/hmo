@@ -1,0 +1,52 @@
+/* SCSS for Advanced Accordion Block defined in the CMS  */
+
+.wp-block-aab-accordion-block {
+  position: relative;
+  .aab__accordion_head {
+    padding: 13px 22px;
+    @media (min-width: theme("screens.md")) {
+      padding: 34px 22px !important;
+    }
+    &.active {
+      //background-color: var(--aab-accordion-bg-color) !important;
+      background-color: transparent !important;
+    }
+    h5.aab__accordion_title {
+      @apply text-2xl;
+    }
+    //Force to use TIMES icon for the "close" button
+    .aab__icon.dashicons-minus::before {
+      content: "\f543";
+      transform: rotate(45deg);
+    }
+
+  }
+  .aab__accordion_body {
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: inherit;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    .aab__accordion_component {
+      @media (min-width: theme("screens.md")) {
+        padding-bottom: 15px !important;
+      }
+      .is-layout-grid {
+        gap: 0.5rem;
+      }
+      .wp-block-column-image {
+        @media (min-width: theme("screens.lg")) {
+          figure {
+            margin-top: calc(-100% + 150px);
+          }
+        }
+
+      }
+    }
+  }
+}

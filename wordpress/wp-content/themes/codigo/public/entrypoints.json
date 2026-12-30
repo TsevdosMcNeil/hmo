@@ -1,0 +1,26 @@
+{
+  "app": {
+    "js": [
+      "js/runtime.478cb7.js",
+      "js/app.8693d9.js"
+    ],
+    "css": [
+      "css/app.246bc0.css"
+    ],
+    "dependencies": []
+  },
+  "editor": {
+    "js": [
+      "js/runtime.478cb7.js",
+      "js/editor.b19a77.js"
+    ],
+    "css": [
+      "css/editor.202601.css"
+    ],
+    "dependencies": [
+      "wp-data",
+      "wp-hooks",
+      "wp-blocks"
+    ]
+  }
+}

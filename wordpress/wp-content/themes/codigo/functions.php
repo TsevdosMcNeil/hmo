@@ -1,8 +1,5 @@
 <?php
 
-use App\Providers\ThemeServiceProvider;
-use Roots\Acorn\Application;
-
 /*
 |--------------------------------------------------------------------------
 | Register The Auto Loader
@@ -14,7 +11,7 @@ use Roots\Acorn\Application;
 |
 */
 
-if (! file_exists($composer = __DIR__.'/vendor/autoload.php')) {
+if (!file_exists($composer = __DIR__ . '/vendor/autoload.php')) {
     wp_die(__('Error locating autoloader. Please run <code>composer install</code>.', 'sage'));
 }
 
@@ -32,9 +29,9 @@ require $composer;
 |
 */
 
-Application::configure()
+\Roots\Acorn\Application::configure()
     ->withProviders([
-        ThemeServiceProvider::class,
+        App\Providers\ThemeServiceProvider::class,
     ])
     ->boot();
 
@@ -50,12 +47,42 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters'])
-    ->each(function ($file) {
-        if (! locate_template($file = "app/{$file}.php", true, true)) {
-            wp_die(
-                /* translators: %s is replaced with the relative file path */
-                sprintf(__('Error locating <code>%s</code> for inclusion.', 'sage'), $file)
-            );
-        }
-    });
+// Array of files to include in the customisation of the theme.
+$customCollection = array(
+    'setup',
+    'filters',
+    'actions',
+    'functions',
+    'shortcodes'
+    //'/codigo-extras.php',
+    //'/codigo-class-wp-bootstrap-navwalker.php',
+    //'/codigo-custom-post-types.php',
+    //'/codigo-rest-api.php',
+    //'/codigo-blocks.php',
+);
+
+if (class_exists('WPSEO_Options')) {
+    $customCollection[] = 'PluginCustomisations/yoast-seo';
+}
+
+if (class_exists('Default_Admin_Color_Scheme')) {
+    //$customCollection[] = 'PluginCustomisations/default-admin-color-scheme';
+}
+
+if ( class_exists('MetaSliderPro')) {
+    $customCollection[] = 'PluginCustomisations/metasliderpro';
+}
+
+if ( class_exists('Gutenkit')) {
+    $customCollection[] = 'PluginCustomisations/gutenkit';
+}
+
+// Include files.
+collect($customCollection)->each(function ($file) {
+    if (!locate_template($file = "app/{$file}.php", true, true)) {
+        wp_die(
+            /* translators: %s is replaced with the relative file path */
+            sprintf(__('Error locating <code>%s</code> for inclusion.', 'sage'), $file)
+        );
+    }
+});

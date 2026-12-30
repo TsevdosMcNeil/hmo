@@ -1,0 +1,15 @@
+/*
+* CSS for Group Grid defined in resources/scripts/variations/grid.variation.js and resources/scripts/styles/grid.style.js
+*/
+
+.is-layout-grid {
+  gap: 1.5rem;
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  &.is-style-featured {
+    *:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

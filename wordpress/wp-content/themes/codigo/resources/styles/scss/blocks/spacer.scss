@@ -1,0 +1,17 @@
+/*
+* CSS for spacer block styles defined in resources/scripts/styles/spacer.style.js
+*/
+
+.wp-block-spacer:not(.is-style-mobile-show) {
+  @media screen and (max-width: calc(theme("screens.2xl") - 1px)) {
+    display: none;
+  }
+}
+.wp-block-spacer.is-style-mobile-show {
+  @media screen and (max-width: calc(theme("screens.2xl") - 1px)) {
+    height:30px !important;
+  }
+}
+.wp-block-spacer.wp-container-content-2 {
+  flex-basis: auto !important
+}

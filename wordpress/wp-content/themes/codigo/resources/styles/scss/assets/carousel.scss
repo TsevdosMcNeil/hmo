@@ -1,0 +1,182 @@
+.tns-nav {
+  text-align: center;
+  button {
+    margin:5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: theme("colors.gray");
+    &.tns-nav-active {
+        background-color: theme("colors.green");
+    }
+  }
+}
+.tns-arrow {
+  span, a {
+    background-color: theme("colors.green");
+    &:hover {
+        background-color: theme("colors.gray");
+    }
+  }
+  &.prev-button {
+    span, a {
+      transform: rotate(180deg);
+    }
+    left: calc(((theme("screens.md") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    @media (min-width: theme("screens.lg")) {
+      left: calc(((theme("screens.lg") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+    @media (min-width: theme("screens.xl")) {
+      left: calc(((theme("screens.xl") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+    @media (min-width: theme("screens.2xl")) {
+      left: calc(((theme("screens.2xl") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+  }
+  &.next-button {
+    right: calc(((theme("screens.md") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    @media (min-width: theme("screens.lg")) {
+      right: calc(((theme("screens.lg") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+    @media (min-width: theme("screens.xl")) {
+      right: calc(((theme("screens.xl") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+    @media (min-width: theme("screens.2xl")) {
+      right: calc(((theme("screens.2xl") - (2*theme("padding.10")) - 100vw) / 4) - 20px );
+    }
+  }
+}
+
+.smooth-carousel {
+  .tiny-carousel {
+    transition-timing-function: linear;
+  }
+
+  .tns-outer {
+    width: 100%;
+  }
+}
+
+.metaslider {
+  &.ms-theme-default {
+    .flexslider {
+      .flex-direction-nav {
+        li {
+          a, a:hover, a:active, a:focus {
+            @extend .vimeo-control;
+            background-color: white !important;
+          }
+          a.flex-next {
+            &, &:hover, &:active, &:focus {
+              @include bg-arrow('%23000');
+            }
+          }
+          a.flex-prev {
+            &, &:hover, &:active, &:focus {
+              @include bg-arrow('%23000');
+            }
+            transform: rotate(180deg);
+          }
+        }
+      }
+      .flex-direction-nav li a.flex-prev {
+        transform: rotate(180deg);
+      }
+      .flex-pauseplay {
+        a {
+          top: calc(100vh - 100px);
+          @media (max-width: calc(991px)) {
+            bottom: 100px;
+            right: 25px;
+            top:auto;
+            left: auto;
+          }
+
+          @media screen and (min-width: 992px) {
+            top: calc(100vh - 100px);
+          }
+        }
+        .flex-play, .flex-pause {
+          @extend .vimeo-control;
+          background-color: white !important;
+          width: 25px !important;
+          height: 25px !important;
+          background-size: 20px auto !important;
+          @media (min-width: theme("screens.md")) {
+            width: 40px !important;
+            height: 40px !important;
+            background-size: 25px auto !important;
+          }
+        }
+        .flex-play {
+          @include bg-play('%23000');
+          background-size: 25px auto !important;
+          @media (min-width: theme("screens.md")) {
+            background-size: 30px auto !important;
+          }
+        }
+        .flex-pause {
+          @include bg-pause('%23000');
+          background-size: 25px auto !important;
+          @media (min-width: theme("screens.md")) {
+            background-size: 30px auto !important
+          }
+        }
+      }
+    }
+  }
+  &.metaslider-flex {
+    &.ms-theme-default {
+      .flex-nav-prev .flex-prev:focus,
+      .flex-nav-next .flex-next:focus {
+        @include bg-arrow('%23000');
+        height: 25px !important;
+        background-size: 20px auto !important;
+        @media (min-width: theme("screens.md")) {
+          height: 40px !important;
+          background-size: 25px auto !important;
+        }
+      }
+    }
+  }
+}
+.metaslider-flex.ms-theme-default .flex-nav-prev .flex-prev:focus,
+.metaslider-flex.ms-theme-default .flex-nav-next .flex-next:focus {
+  @include bg-arrow('%23000');
+  height: 25px !important;
+  background-size: 20px auto !important;
+  @media (min-width: theme("screens.md")) {
+    height: 40px !important;
+    background-size: 25px auto !important;
+  }
+}
+/*
+.metaslider .flexslider .flex-pauseplay .flex-play,
+.metaslider .flexslider .flex-pauseplay .flex-pause {
+  @extend .vimeo-control;
+  background-color: white !important;
+  width: 25px !important;
+  height: 25px !important;
+  background-size: 20px auto !important;
+  @media (min-width: theme("screens.md")) {
+    width: 40px !important;
+    height: 40px !important;
+    background-size: 25px auto !important;
+  }
+
+}
+.metaslider .flexslider .flex-pauseplay .flex-play {
+  @include bg-play('%23000');
+  background-size: 25px auto !important;
+  @media (min-width: theme("screens.md")) {
+    background-size: 30px auto !important;
+  }
+}
+.metaslider .flexslider .flex-pauseplay .flex-pause {
+  @include bg-pause('%23000');
+  background-size: 25px auto !important;
+  @media (min-width: theme("screens.md")) {
+    background-size: 30px auto !important
+  }
+}
+  */
