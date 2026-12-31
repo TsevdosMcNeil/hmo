@@ -11,7 +11,6 @@ Based in [sage](https://github.com/roots/sage?tab=readme-ov-file) and in [Nextly
 
  - [Sage in this project](docs/SAGE.md): how the theme works, daily commands, styles, JavaScript and blocks
  - [Deployment](docs/DEPLOY.md): how to publish to staging and live, and how to go back
- - [Upgrade to 2.0.0](docs/UPGRADE-2.0.0.md): what changed, tests, next steps and known issues
  - [Backups](docs/BACKUP.md): automatic backups to the storage server
  - [First version](docs/FIRST_VERSION.md): old notes, before Docker and Vite. Kept for reference only
 
@@ -135,7 +134,7 @@ The TypeForm appears showing only a confirmation message and a submit button. Wh
 
 `wordpress/wp-content/themes/codigo/public/build`
 
-They are in Git, so they must be rebuilt before committing changes to CSS, JS or Blade files. See [Build](docs/SAGE.md#build).
+They are not in Git. `deploy.py` builds them for every deployment. After cloning the project, build them once or start `node`. See [Build](docs/SAGE.md#build).
 
 ---
 

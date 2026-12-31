@@ -676,9 +676,6 @@ def assemble(t, meta):
     total = sum(1 for _ in BUILD_DIR.rglob("*") if _.is_file())
     ok(f"Deploy copy ready: {total} file(s)")
     check_php(t, theme)
-    committed = git(PROJECT_DIR, "status", "--porcelain", "--", f"{theme}/public/build")
-    if committed:
-        warn("The fresh build is different from the one in git. The fresh one is deployed: commit it too.")
 
 
 # --------------------------------------------------------------------------- remote checks
@@ -955,6 +952,31 @@ def server_rsync(t, paths, src, dry_run, delete):
     cmd += filter_args([t.on_server(p) for p in paths])
     return t.sudo + " ".join(shlex.quote(x) for x in cmd) + f" {src}/ {shlex.quote(t.path)}/"
 
+# Folders that come from npm, Composer or the build: the preview only shows how many files change
+GENERATED = ("node_modules", "vendor", "public")
+
+def print_changes(t, changes):
+    """Generated folders as totals, everything else line by line. The full list goes to a file."""
+    full = DEPLOY_DIR / f"changes-{t.env}.txt"
+    full.write_text("\n".join(changes) + "\n")
+    totals, listed = {}, []
+    for line in changes:
+        action, _, path = line.partition(" ")
+        folder = next((g for g in GENERATED if f"/{g}/" in f"/{path.strip()}"), None)
+        if folder:
+            n = totals.setdefault(folder, [0, 0])
+            n[1 if action == "*deleting" else 0] += 1
+        else:
+            listed.append(line)
+    listed.sort(key=lambda l: l.startswith("*deleting"))   # deletions last, next to the totals
+    for line in [l for l in listed if not l.startswith("*deleting")][:300]:
+        print("    " + line)
+    for line in [l for l in listed if l.startswith("*deleting")]:
+        print("    " + line)
+    for folder, (new, gone) in sorted(totals.items()):
+        info(f"{folder}/: {new} to update, {gone} to delete")
+    info(f"Full list: {full.relative_to(PROJECT_DIR)}")
+
 def preview(t, paths, delete):
     """Returns (number of changes, changed paths)."""
     step("Changes to the live folder (rsync --dry-run)")
@@ -964,10 +986,7 @@ def preview(t, paths, delete):
     files = [l for l in changes if l.startswith((">f", "cL"))]
     deletes = [l for l in changes if l.startswith("*deleting")]
     changed = [l.split(None, 1)[1] for l in files + deletes if len(l.split(None, 1)) == 2]
-    for line in changes[:300]:
-        print("    " + line)
-    if len(changes) > 300:
-        info(f"... and {len(changes) - 300} more")
+    print_changes(t, changes)
     info(f"{len(files)} file(s) to update, {len(deletes)} to delete")
     if deletes:
         warn("Files will be DELETED on the server (lines marked *deleting) - only inside the deployed paths.")

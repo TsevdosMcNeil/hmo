@@ -21,7 +21,7 @@ The theme was created with Sage 10. Version 2.0.0 upgraded its framework and bui
 
 Related documents:
 
-- [UPGRADE-2.0.0.md](UPGRADE-2.0.0.md): what changed in 2.0.0 and why
+- [DEPLOY.md](DEPLOY.md): how to publish to staging and live
 - [FIRST_VERSION.md](FIRST_VERSION.md): how the old version (Bud and Yarn) worked. Its commands no longer apply
 
 ---
@@ -59,7 +59,7 @@ codigo/
 │   ├── setup.php             # Assets, menus, sidebars, AJAX actions
 │   └── actions.php, filters.php, functions.php, shortcodes.php
 ├── config/                   # acf.php and poet.php
-├── public/build/             # Compiled files (in Git, don't edit)
+├── public/build/             # Compiled files (not in Git, don't edit)
 ├── resources/
 │   ├── fonts/
 │   ├── scripts/
@@ -101,7 +101,7 @@ If changes aren't detected on macOS, uncomment `CHOKIDAR_USEPOLLING: "true"` in 
 
 ### Build
 
-The compiled files are in Git, so run this before every commit that changes CSS, JS or Blade files. Blade files count because Tailwind only includes the classes it finds in them.
+The compiled files aren't in Git, and `deploy.py` builds them for every deployment. Run this only to check the final version locally, or after cloning the project if you don't start `node`.
 
 ```bash
 docker compose stop node
@@ -109,7 +109,7 @@ docker compose run --rm node npm run build
 rm -f wordpress/wp-content/themes/codigo/public/hot
 ```
 
-Check the site with `node` stopped: that's what the server will use. Then start it again with `docker compose up -d`.
+Check the site with `node` stopped: that's how it will look on the server. Changes to Blade files need a new build too, because Tailwind only includes the classes it finds in them. Then start it again with `docker compose up -d`.
 
 - Sass warnings about `@import` and global functions can be ignored for now.
 - **"Didn't resolve at build time" is an error**: the path of a font or image is wrong.

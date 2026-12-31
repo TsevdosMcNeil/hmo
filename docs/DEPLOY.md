@@ -25,7 +25,7 @@ We deploy with `deploy.py`, from your computer. It builds the theme locally and 
 | `path` | Folder with `docker-compose.yml` | Folder with `wp-config.php` |
 | What is uploaded | Theme, `docker-compose*.yml`, `docker/`, and `wp-config.php` and `uploads.ini` if they're in Git | Only the theme |
 
-In the November 2026 check, the live server was `native`: PHP 8.3-FPM, without Docker.
+Staging and live are both `native` today. When a server moves to Docker, change `server` and `path` in `deploy.ini`.
 
 ## Deploy
 
@@ -43,11 +43,13 @@ Always deploy to staging first and test it. Then deploy the same commit to live.
 
 ### Read the preview
 
+`node_modules`, `vendor` and `public` are shown as totals, because they contain thousands of generated files. The full list is saved in `.deploy/`.
+
 - `>f` lines are files that will be created or updated.
 - `*deleting` lines are files that will be deleted, always inside the theme.
-- The first deploy of 2.0.0 changes almost everything in the theme, including `vendor/`. That's normal.
+- The first deploy of 2.0.0 changes almost everything in the theme. It also deletes the old `node_modules`, which the site doesn't use.
 
-If you see a deletion you don't recognise, answer no and check it first.
+**Check deletions in `acf-json/` carefully.** They can be fields or post types created directly on the server. If you see a deletion you don't recognise, answer no and check it first.
 
 ## What it does
 
@@ -67,7 +69,7 @@ It never touches WordPress, uploads, `.env` or, on a native server, `wp-config.p
 
 ## After deploying
 
-- **Clear the page cache**, or add its command to `after_deploy` in `deploy.ini`. Old pages point to CSS and JS files that no longer exist, and their security code makes search and the filters fail.
+- **The page cache** is cleared by `after_deploy` in `deploy.ini`, which runs `wp w3-total-cache flush all`. If that command fails, clear it from the WordPress admin. Old pages point to CSS and JS files that no longer exist, and their security code makes search and the filters fail.
 - Test the menu, search, guides, projects and calculators.
 
 ## Go back
@@ -78,7 +80,7 @@ python3 deploy.py --env staging --rollback              # the most recent one
 python3 deploy.py --env staging --rollback <file>
 ```
 
-This restores the theme exactly as it was, with its own `vendor/`. It doesn't change the database or the uploads. Clear the page cache afterwards.
+This restores the theme exactly as it was, with its own `vendor/`. It doesn't change the database or the uploads. It also runs `after_deploy`, so the page cache is cleared.
 
 ## Content
 
@@ -109,5 +111,5 @@ This restores the theme exactly as it was, with its own `vendor/`. It doesn't ch
 | `vendor/ needs PHP …` | The packages are too new for the server. Check `config.platform.php` in the theme's `composer.json` and run `composer update` |
 | `The active theme on the server is …` | The theme folder must be called `codigo` on the server too |
 | `The theme's PHP loads these files…` | Add the file to `THEME_KEEP` in `deploy.py` |
-| `The fresh build is different from the one in git` | Commit `public/build/` after building |
+| `The page doesn't load the compiled CSS and JS` | Clear the page cache. If it continues, W3 Total Cache's Minify may be combining the files: turn it off or exclude `public/build/assets` |
 | Site shows an error after the deploy | Go back with `--rollback`, then look at the server's PHP log |

@@ -6,14 +6,14 @@
 [staging]
 ; docker = the server runs this Docker project
 ; native = WordPress is installed directly on the server (PHP-FPM)
-server =
+server = native
 ; SSH host or an alias from ~/.ssh/config (recommended: user, port and key live there)
 host =
 ; docker: the folder with docker-compose.yml. native: the folder with wp-config.php
 path =
 
 ; native only: reloaded after the deploy, so PHP stops using the old code
-; fpm_service = php8.3-fpm
+fpm_service = php8.3-fpm
 
 ; Pages checked after the deploy. Empty site_url = the address WordPress has on the server
 site_url = https://staging.hmo-architects.com
@@ -29,8 +29,8 @@ health_paths =
 
 ; Commands to run at the end, one per line. Use it to clear the page cache.
 ; Lines that start with "wp " use the server's WP-CLI.
-; after_deploy =
-;     wp <command of the cache plugin>
+after_deploy =
+    wp w3-total-cache flush all
 
 ; sudo password, if the server asks for one. Better: export DEPLOY_SUDO_PASSWORD=...
 ; sudo_password = '...'
@@ -61,5 +61,5 @@ health_paths =
     /resources/deal-analyser/
     /about/people/
     /learn/
-; after_deploy =
-;     wp <command of the cache plugin>
+after_deploy =
+    wp w3-total-cache flush all

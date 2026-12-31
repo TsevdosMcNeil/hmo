@@ -21,11 +21,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+
 ## [2.0.1] - 2026-12-31
 
-- Deployment script
-- Remove public folder from repo
-- Remove .bak files from repo
+- `deploy.py`: builds the theme locally and sends it to staging or live
+
+### Removed
+
+- `public/build/` is  not tracked in Git
+- `.bak` files are not tracked in Git
 
 
 ## [2.0.0] - 2026-12-31
@@ -52,7 +56,7 @@ Local environment moved to Docker, and the theme's framework and build tools upg
 ### Removed
 
 - Bud: `bud.config.js`, its npm packages and its old compiled files in `codigo/public/`
-- `public/hot` is no longer tracked in Git
+- `public/hot` is not tracked in Git
 
 ### Security
 
