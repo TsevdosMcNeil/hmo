@@ -200,9 +200,9 @@ wordpress/wp-content/themes/codigo/assets/css/*.map
 
 
 # Track public
-!wordpress/wp-content/themes/codigo/public/
+# !wordpress/wp-content/themes/codigo/public/
 # Ignore development Files
-wordpress/wp-content/themes/codigo/public/hot
+#wordpress/wp-content/themes/codigo/public/hot
 # Ignore everything inside public
 #wordpress/wp-content/themes/codigo/public/*
 # But track the Vite build output

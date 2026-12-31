@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [2.0.1] - 2026-12-31
+
+- Deployment script
+- Remove public folder from repo
+
+
 ## [2.0.0] - 2026-12-31
 
 Local environment moved to Docker, and the theme's framework and build tools upgraded. No intended design or content changes.
