@@ -6,6 +6,10 @@ Based in [sage](https://github.com/roots/sage?tab=readme-ov-file) and in [Nextly
 
 [![version](https://img.shields.io/badge/version-1.5.6-green.svg)](https://semver.org)
 
+> **Old document, kept for reference only.** It describes the theme before version 2.0.0, when it used Bud and Yarn and didn't run on Docker. The commands no longer work. For the current version, see [SAGE.md](SAGE.md) and [DEPLOY.md](DEPLOY.md).
+>
+> `<staging_url>` is the staging site's domain. The original one no longer exists.
+
 ## Installation
 
 
@@ -76,21 +80,17 @@ Once installed, try again:
 
 ### Install required plugins (ACF)
 
-Download the plugins folder from the staging server and copy it to the local installation.
-
-[Plugins](https://hmo.codigo.co.uk/plugins.tar.gz)
+Copy the plugins folder from the staging server to the local installation, over SFTP.
 
 ### Activate ACF and then the Codigo theme in the CMS
 
 ### Download the assets folder from the staging server and copy it to the local installation.
 
-[Uploads](https://hmo.codigo.co.uk/2024.tar.gz)
+Copy `wp-content/uploads`, over SFTP.
 
 ### Update the database
 
-- Download the database from the test server and replace it in the local installation
-
-	[Database](https://hmo.codigo.co.uk/last.hmo.STAGING.sql.gz)
+- Export the database on the staging server, download it over SFTP and replace it in the local installation. Never leave a database copy in a public folder.
 
 	`mysql -u root -p hmo_site < 20240603.hmo.LOCAL.sql`
 	
@@ -115,9 +115,9 @@ Download the plugins folder from the staging server and copy it to the local ins
 - Find and replace using WP-CLI (hmo.localhost is the local domain)
 
 	```
-	wp search-replace 'hmo.localhost' 'hmo.codigo.co.uk' --dry-run --allow-root --all-tables
+	wp search-replace 'hmo.localhost' '<staging_url>' --dry-run --allow-root --all-tables
 	If the results are ok, remove the flag '--dry-run'
-	wp search-replace 'hmo.localhost' 'hmo.codigo.co.uk' --allow-root --all-tables
+	wp search-replace 'hmo.localhost' '<staging_url>' --allow-root --all-tables
 	Success: Made 65 replacements.
 	```
 

@@ -66,7 +66,7 @@ services:
 
   wordpress:
     # Pin a PHP version, never :latest
-    image: wordpress:php8.5-apache
+    image: wordpress:php8.3-apache
     container_name: ${PROJECT_NAME}_wordpress
     restart: unless-stopped
     depends_on:
@@ -104,7 +104,7 @@ services:
   # ---------------------------------------------------------------- tools
   wpcli:
     profiles: ["tools"]
-    image: wordpress:cli-php8.5            # same PHP as the wordpress image
+    image: wordpress:cli-php8.3            # same PHP as the wordpress image
     depends_on:
       mysql:
         condition: service_healthy

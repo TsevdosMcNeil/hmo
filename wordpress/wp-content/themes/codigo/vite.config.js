@@ -1,5 +1,5 @@
 // Based on the Sage 11 config, adapted for codigo: Tailwind 3 (through PostCSS), Sass, Vue
-// and codigo's folder names. The `input` paths must match the entries in the old bud.config.js.
+// and codigo's folder names. Entries, aliases and Vue settings come from the old bud.config.js.
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
@@ -44,12 +44,21 @@ export default defineConfig({
       disableTailwindBorderRadius: true,
     }),
   ],
+  // Same Vue flags as app.define() in bud.config.js
+  define: {
+    __VUE_OPTIONS_API__: true,
+    __VUE_PROD_DEVTOOLS__: false,
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
+  },
   resolve: {
-    alias: {
-      '@scripts': '/resources/scripts',
-      '@styles': '/resources/styles',
-      '@fonts': '/resources/fonts',
-      '@images': '/resources/images',
-    },
+    alias: [
+      // Replaces app.vue.setRuntimeOnly(false): the full build, which compiles
+      // templates written in Blade/HTML. Without it, mounted content disappears.
+      { find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' },
+      { find: '@scripts', replacement: '/resources/scripts' },
+      { find: '@styles',  replacement: '/resources/styles' },
+      { find: '@fonts',   replacement: '/resources/fonts' },
+      { find: '@images',  replacement: '/resources/images' },
+    ],
   },
 });

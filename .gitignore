@@ -145,6 +145,9 @@ wordpress/wp-content/themes/*
 # Docs
 !docs/
 
+# Deployment
+!deploy.py
+
 # track example files, if they exist
 !*.example
 
@@ -198,6 +201,8 @@ wordpress/wp-content/themes/codigo/assets/css/*.map
 
 # Track public
 !wordpress/wp-content/themes/codigo/public/
+# Ignore development Files
+wordpress/wp-content/themes/codigo/public/hot
 # Ignore everything inside public
 #wordpress/wp-content/themes/codigo/public/*
 # But track the Vite build output

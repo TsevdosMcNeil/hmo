@@ -7,9 +7,13 @@ Based in [sage](https://github.com/roots/sage?tab=readme-ov-file) and in [Nextly
 
 ---
 
-## Notes of the first version
+## Documentation
 
- - [First Version](docs/FIRST_VERSION.md)
+ - [Sage in this project](docs/SAGE.md): how the theme works, daily commands, styles, JavaScript and blocks
+ - [Deployment](docs/DEPLOY.md): how to publish to staging and live, and how to go back
+ - [Upgrade to 2.0.0](docs/UPGRADE-2.0.0.md): what changed, tests, next steps and known issues
+ - [Backups](docs/BACKUP.md): automatic backups to the storage server
+ - [First version](docs/FIRST_VERSION.md): old notes, before Docker and Vite. Kept for reference only
 
 
 ---
@@ -127,9 +131,11 @@ Then the data is filled in the hidden fields of the TypeForm via javascript. For
 The TypeForm appears showing only a confirmation message and a submit button. When the user clicks the button, all the data is sent to the TypeForm account
 
 
-## Staging Folder
+## Compiled files
 
-[root_folder]/wp-content/themes/codigo/public
+`wordpress/wp-content/themes/codigo/public/build`
+
+They are in Git, so they must be rebuilt before committing changes to CSS, JS or Blade files. See [Build](docs/SAGE.md#build).
 
 ---
 
@@ -171,4 +177,4 @@ We use [SemVer](https://semver.org/) for versioning. For the versions available,
 
 ### Changelog
 
-[CHANGELOG.md](https://github.com/pablorica/hmo/blob/main/CHANGELOG.md)
+[CHANGELOG.md](CHANGELOG.md)

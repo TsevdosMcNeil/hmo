@@ -21,11 +21,35 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
-## [2.0.0] - 2026-12-30
+## [2.0.0] - 2026-12-31
+
+Local environment moved to Docker, and the theme's framework and build tools upgraded. No intended design or content changes.
+
+### Added
+
+- Docker local environment: WordPress (PHP 8.3), MySQL, phpMyAdmin, Caddy, Node 22, WP-CLI and Composer
+- `vite.config.js` and `postcss.config.cjs`
 
 ### Changed
 
-- Docker
+- Build tool: Bud 6.24 (webpack) replaced by Vite 8. Compiled files are now in `codigo/public/build/`
+- `roots/acorn` updated from `^3.3` to `^6.0` (Laravel 9 to Laravel 13). **PHP 8.3 or higher is now required**
+- `log1x/acf-composer` updated to `^3.4.8` and `log1x/sage-directives` to `^2.0.7`
+- Composer platform set to PHP 8.3.6, to match the production server
+- `functions.php`: Acorn now starts with `Application::configure()`
+- `app/setup.php`: theme and block editor assets are loaded with Vite, and `ajaxObject` is printed with `wp_add_inline_script()`
+- `resources/scripts/editor.js`: block filters, variations and styles are registered without Bud
+- `theme.json` is now the base file. The final version, with the Tailwind colours and font sizes, is generated in `public/build/assets/`
+- Tailwind CSS stays on version 3
+
+### Removed
+
+- Bud: `bud.config.js`, its npm packages and its old compiled files in `codigo/public/`
+- `public/hot` is no longer tracked in Git
+
+### Security
+
+- `squizlabs/php_codesniffer` (development only) updated from `3.7.2` to `^3.13.6` to fix CVE-2026-67434
 
 
 

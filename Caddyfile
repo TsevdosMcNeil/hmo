@@ -54,17 +54,23 @@ https://{$CADDY_HOSTNAME:default.localhost}:{$WORDPRESS_SSL_PORT:8080} {
   }
 
   # Sage: Vite HMR + internal module paths
+  # (no /resources/* here: the site has a real page at /resources/, and Vite
+  # requests the theme's files through the base path below)
   @vite {
     path /@vite/*
     path /@id/*
     path /@fs/*
-    path /resources/*
     path /node_modules/*
   }
   reverse_proxy @vite {$NODE_CONTAINER:sage_node}:{$NODE_PORT:5173}
 
   # Sage is requesting via your base path:
-  @vitebase path {$VITE_PATH:/wp-content/themes/codigo/public/build/*}
+  # (except the compiled files in public/build/assets/, which WordPress serves,
+  # so the site also works with the node container stopped)
+  @vitebase {
+    path {$VITE_PATH:/wp-content/themes/codigo/public/build/*}
+    not path */public/build/assets/*
+  }
   reverse_proxy @vitebase {$NODE_CONTAINER:sage_node}:{$NODE_PORT:5173}
 
   # Everything else → local WordPress

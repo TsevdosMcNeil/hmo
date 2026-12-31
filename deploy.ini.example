@@ -1,0 +1,65 @@
+; deploy.ini - settings for deploy.py, one section per environment.
+; Copy to deploy.ini (never committed: it can hold passwords). deploy.py asks for
+; server, host and path the first time, and offers to save them.
+; Lists: one per line (indented).
+
+[staging]
+; docker = the server runs this Docker project
+; native = WordPress is installed directly on the server (PHP-FPM)
+server =
+; SSH host or an alias from ~/.ssh/config (recommended: user, port and key live there)
+host =
+; docker: the folder with docker-compose.yml. native: the folder with wp-config.php
+path =
+
+; native only: reloaded after the deploy, so PHP stops using the old code
+; fpm_service = php8.3-fpm
+
+; Pages checked after the deploy. Empty site_url = the address WordPress has on the server
+site_url = https://staging.hmo-architects.com
+health_paths =
+    /
+    /projects/
+    /resources/deal-analyser/
+    /about/people/
+    /learn/
+; Basic auth for the check. Better: export DEPLOY_SITE_PASSWORD=... in your shell
+; site_user =
+; site_password = '...'
+
+; Commands to run at the end, one per line. Use it to clear the page cache.
+; Lines that start with "wp " use the server's WP-CLI.
+; after_deploy =
+;     wp <command of the cache plugin>
+
+; sudo password, if the server asks for one. Better: export DEPLOY_SUDO_PASSWORD=...
+; sudo_password = '...'
+
+; Other options, with their default values
+; user =
+; port = 22
+; ssh_key = ~/.ssh/id_ed25519
+; branch =
+; owner = www-data:www-data
+; maintenance = yes
+; acorn_optimize = no
+; backup_dir = ~/deploy-backups
+; keep_backups = 5
+
+[production]
+; The November 2026 check found PHP 8.3-FPM and no Docker on this server
+server = native
+host =
+; From docs/BACKUP.md. Confirm it before the first deploy
+path = /data/webs/hmo-architects.com
+fpm_service = php8.3-fpm
+branch = main
+site_url = https://hmo-architects.com
+health_paths =
+    /
+    /projects/
+    /resources/deal-analyser/
+    /about/people/
+    /learn/
+; after_deploy =
+;     wp <command of the cache plugin>
