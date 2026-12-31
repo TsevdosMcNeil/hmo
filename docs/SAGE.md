@@ -2,7 +2,7 @@
 
 How the `codigo` theme works and how to develop it.
 
-[![version](https://img.shields.io/badge/theme-2.0.0-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/theme-2.0.1-green.svg)](https://semver.org)
 
 The theme was created with Sage 10. Version 2.0.0 upgraded its framework and build tools to the ones Sage 11 uses, but kept its folder structure, Sass and Tailwind 3.
 
@@ -35,6 +35,7 @@ Everything runs in Docker, from the project root. Composer, Node and WP-CLI don'
 | Start the site with live reload | `docker compose up -d` |
 | See the Vite log | `docker compose logs -f node` |
 | Install the PHP packages | `docker compose run --rm composer install` |
+| Add a PHP package | `docker compose run --rm composer require <package>` |
 | Compile for the server | See [Build](#build) |
 | Clear Acorn's cache | `docker compose run --rm wpcli acorn optimize:clear --skip-plugins` |
 | Clear only the compiled Blade views | `docker compose run --rm wpcli acorn view:clear --skip-plugins` |

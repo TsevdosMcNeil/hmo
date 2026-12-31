@@ -24,11 +24,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [2.0.1] - 2026-12-31
 
+### Added
+
 - `deploy.py`: builds the theme locally and sends it to staging or live
 
 ### Removed
 
-- `public/build/` is  not tracked in Git
+- `public/build/` is not tracked in Git
 - `.bak` files are not tracked in Git
 
 
