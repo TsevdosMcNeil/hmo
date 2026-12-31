@@ -198,13 +198,5 @@ wordpress/wp-content/themes/codigo/assets/css/style.css
 wordpress/wp-content/themes/codigo/assets/css/*.map
 #wordpress/wp-content/themes/codigo/theme.json
 
-
-# Track public
-# !wordpress/wp-content/themes/codigo/public/
-# Ignore development Files
-#wordpress/wp-content/themes/codigo/public/hot
-# Ignore everything inside public
-#wordpress/wp-content/themes/codigo/public/*
-# But track the Vite build output
-#!wordpress/wp-content/themes/codigo/public/build/
-#!wordpress/wp-content/themes/codigo/public/build/**
+# Ignore public
+wordpress/wp-content/themes/codigo/public/
