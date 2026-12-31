@@ -59,6 +59,7 @@ Thumbs.db
 *.codekit
 *.sh
 *.orig
+*.bak
 
 # Ignore potentially dangerous files (dependabot alerts)
 yarn.lock

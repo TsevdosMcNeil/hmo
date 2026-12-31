@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Deployment script
 - Remove public folder from repo
+- Remove .bak files from repo
 
 
 ## [2.0.0] - 2026-12-31
